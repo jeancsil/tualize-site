@@ -49,24 +49,45 @@
     <section class="demo-section" id="how" aria-labelledby="demo-title">
       <div class="section-pad demo-wrap">
         <div class="demo-heading">
-          <h2 id="demo-title">The first prompt, with and without Tualize</h2>
-          <p class="demo-summary">Tualize gives your assistant a starting point for the same question.</p>
+          <h2 id="demo-title">Start with the context for the task</h2>
+          <p class="demo-summary">Before your assistant answers, Tualize adds approved project context and points it to the relevant code.</p>
         </div>
-        <div class="conversation" aria-label="Comparing two ways to start a task in go-chi/chi">
-          <div class="conversation-top">
-            <span class="conversation-title">go-chi/chi</span>
+        <div class="terminal-demo" data-terminal-demo>
+          <div class="terminal-bar">
+            <span class="terminal-repo">go-chi/chi</span>
+            <div class="terminal-modes" role="group" aria-label="Compare terminal sessions" hidden>
+              <button type="button" aria-controls="terminal-with" aria-pressed="true" data-terminal-mode="with">With Tualize</button>
+              <button type="button" aria-controls="terminal-without" aria-pressed="false" data-terminal-mode="without">Without Tualize</button>
+            </div>
           </div>
-          <div class="conversation-body">
-            <p class="sample-prompt">Where is HTTP routing implemented in this repository?</p>
-            <div class="context-grid">
-              <article class="context-card">
-                <h3>Without Tualize</h3>
-                <p>The assistant can search the repository for the HTTP handler and trace how requests reach a route.</p>
-              </article>
-              <article class="context-card context-card--with">
-                <h3>With Tualize</h3>
-                <p>The assistant starts with the request entry point in <a href="https://github.com/go-chi/chi/blob/7a71d40988a63728d8a700c0667325ed29fd3933/mux.go">mux.go</a> and the route-matching logic in <a href="https://github.com/go-chi/chi/blob/7a71d40988a63728d8a700c0667325ed29fd3933/tree.go">tree.go</a>.</p>
-              </article>
+          <div class="terminal-transcript">
+            <p class="terminal-prompt"><span aria-hidden="true">❯</span> Where is HTTP routing implemented in this repository?</p>
+            <div class="terminal-view" id="terminal-with">
+              <div class="terminal-work">
+                <p class="terminal-label">Tualize · before the answer</p>
+                <ol class="terminal-steps">
+                  <li>Recognize the repository</li>
+                  <li>Add the project context you have access to</li>
+                  <li>Provide source references the assistant can follow</li>
+                </ol>
+              </div>
+              <div class="terminal-answer">
+                <p class="terminal-label">Assistant</p>
+                <p>Start in <a href="https://github.com/go-chi/chi/blob/7a71d40988a63728d8a700c0667325ed29fd3933/mux.go#L63">mux.go</a>. <code>Mux.ServeHTTP</code> receives the request. <a href="https://github.com/go-chi/chi/blob/7a71d40988a63728d8a700c0667325ed29fd3933/mux.go#L455"><code>Mux.routeHTTP</code></a> selects the handler using the radix tree in <a href="https://github.com/go-chi/chi/blob/7a71d40988a63728d8a700c0667325ed29fd3933/tree.go#L383">tree.go</a>.</p>
+              </div>
+            </div>
+            <div class="terminal-view" id="terminal-without" hidden>
+              <div class="terminal-work">
+                <p class="terminal-label">Assistant · exploring the checkout</p>
+                <ol class="terminal-steps">
+                  <li>Search for HTTP entry points</li>
+                  <li>Read the router and trace handler selection</li>
+                </ol>
+              </div>
+              <div class="terminal-answer">
+                <p class="terminal-label">Assistant</p>
+                <p>HTTP routing is mainly in <code>mux.go</code> and <code>tree.go</code>. <code>Mux.ServeHTTP</code> receives requests, and <code>Mux.routeHTTP</code> selects a handler.</p>
+              </div>
             </div>
           </div>
         </div>

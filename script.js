@@ -40,6 +40,21 @@
     menuToggle?.setAttribute('aria-expanded', 'false');
     menuToggle?.setAttribute('aria-label', 'Open navigation');
   }));
+  const terminal = document.querySelector('[data-terminal-demo]');
+  if (terminal) {
+    const controls = terminal.querySelector('.terminal-modes');
+    const buttons = [...controls.querySelectorAll('button')];
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        for (const option of buttons) {
+          const selected = option === button;
+          option.setAttribute('aria-pressed', String(selected));
+          document.getElementById(option.getAttribute('aria-controls')).hidden = !selected;
+        }
+      });
+    }
+    controls.hidden = false;
+  }
   const year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
 })();
