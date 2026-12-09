@@ -382,23 +382,7 @@ h1 em,h2 em {
 }
 
 .conversation-body {
-  display:grid;
-  grid-template-columns:132px 1fr;
   padding:31px 37px 25px
-}
-
-.assistant-rail {
-  display:flex;
-  align-items:flex-start;
-  gap:8px;
-  font:9px var(--mono);
-  color:#87918f;
-  letter-spacing:.08em;
-  padding-top:3px
-}
-
-.message-content {
-  max-width:790px
 }
 
 .context-grid {
@@ -945,11 +929,6 @@ h1 em,h2 em {
     padding:18px 13px
   }
 
-  .assistant-rail {
-    margin-bottom:13px;
-    align-items:center
-  }
-
   .context-grid {
     grid-template-columns:1fr;
     gap:7px
@@ -1106,11 +1085,6 @@ h1 em,h2 em {
   font-size:14px;
 }
 
-.assistant-rail {
-  color:#495b68;
-  font-size:12px;
-}
-
 .sample-prompt {
   font-size:18px;
   font-weight:600;
@@ -1131,7 +1105,13 @@ h1 em,h2 em {
   min-height:0;
 }
 
+.context-card--with {
+  background:#e9f4f3;
+  border-color:#c3dedb;
+}
+
 .context-card a {
+  font-size:inherit;
   text-decoration:underline;
 }
 
