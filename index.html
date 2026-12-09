@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a27">
+  <meta name="description" content="Tualize gives enterprise coding assistants an access-controlled repository briefing on the first prompt. Explore a pilot for your engineering team.">
+  <meta name="contact-email" content="hello@tualize.com">
+  <title>Tualize | Repository briefings for enterprise coding assistants</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <meta name="ga4-measurement-id" content="">
+  <script defer src="analytics.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="wordmark" href="#top" aria-label="Tualize home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>tualize</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#how">How it works</a>
+        <a href="#boundaries">Enterprise</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="nav-cta" href="#contact" data-pilot-cta>Discuss a pilot</a>
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
+    </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+      <a href="#how">How it works</a><a href="#boundaries">Enterprise</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-photo" aria-hidden="true"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-inner">
+        <h1>Repository briefings<br><em>for coding assistants.</em></h1>
+        <p class="hero-copy">Give Codex, Claude Code, and Grok Build a briefing on the current repository with the first prompt. Help engineers find the right files, build commands, and service owners when available.</p>
+        <div class="hero-actions">
+          <a class="button button-light" href="#contact" data-pilot-cta>Discuss an enterprise pilot</a>
+          <a class="text-link light-link" href="#how">See a briefing</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section" id="how" aria-labelledby="demo-title">
+      <div class="section-pad demo-wrap">
+        <div class="demo-heading">
+          <h2 id="demo-title">What the first prompt gets</h2>
+          <p class="demo-summary">Using the Git remote, Tualize looks up an authorized briefing and makes it available to the coding assistant with the engineer’s prompt.</p>
+        </div>
+        <div class="conversation" aria-label="Repository briefing for the chi Go router">
+          <div class="conversation-top">
+            <span class="conversation-title">go-chi/chi</span>
+          </div>
+          <div class="conversation-body">
+            <div class="assistant-rail"><span>FIRST PROMPT</span></div>
+            <div class="message-content">
+              <p class="sample-prompt">Where is HTTP routing implemented in this repository?</p>
+              <div class="context-grid">
+                <article class="context-card">
+                  <h3>HTTP request routing</h3>
+                  <p><code>Mux.ServeHTTP</code> receives the request. <code>routeHTTP</code> selects and invokes the matching handler.</p>
+                  <a href="https://github.com/go-chi/chi/blob/7a71d40988a63728d8a700c0667325ed29fd3933/mux.go">mux.go</a>
+                </article>
+                <article class="context-card">
+                  <h3>Route matching</h3>
+                  <p>Routes are stored and matched in a radix tree. Follow <code>InsertRoute</code> and <code>FindRoute</code> to see how.</p>
+                  <a href="https://github.com/go-chi/chi/blob/7a71d40988a63728d8a700c0667325ed29fd3933/tree.go">tree.go</a>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="boundaries-section" id="boundaries" aria-labelledby="boundaries-title">
+      <div class="section-pad">
+        <div class="section-label light-label"><span class="label-rule"></span><span>Enterprise fit</span></div>
+        <div class="boundaries-heading"><h2 id="boundaries-title">Built for enterprise<br><em>engineering teams.</em></h2><p class="boundaries-intro">Start with one team and a repository that’s hard to navigate. Test who gets the briefing and whether it helps engineers find the right files.</p></div>
+        <div class="principles-grid">
+          <article class="principle"><div class="principle-icon icon-access" aria-hidden="true"><span></span><span></span><span></span></div><h3>Respect existing access</h3><p>Tualize checks the engineer’s repository grant before returning a briefing.</p></article>
+          <article class="principle"><div class="principle-icon icon-deploy" aria-hidden="true"><span></span><span></span><span></span><span></span></div><h3>Plan your deployment</h3><p>We’re designing for hosted SaaS and deployment in your cloud (BYOC).</p></article>
+          <article class="principle"><div class="principle-icon icon-assistants" aria-hidden="true"><span></span><span></span><span></span></div><h3>Meet engineers in their tools</h3><p>The local pilot has exercised Codex, Claude Code, and Grok Build Terminal.</p></article>
+        </div>
+        <div class="prototype-stage"><p><strong>Prototype validation</strong> currently covers managed macOS integration paths and simulated identity with public GitHub. Organization identity, repository access and deployment paths remain under development.</p></div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="section-pad contact-grid">
+        <div class="contact-copy"><div class="section-label light-label"><span class="label-rule"></span><span>Start a conversation</span></div><p class="eyebrow cyan-eyebrow">For engineering, platform and security leaders</p><h2 id="contact-title">Discuss an<br><em>enterprise pilot.</em></h2><p>Tell us which coding assistants your team uses and what engineers need to know before working in an unfamiliar repository.</p><a class="contact-email" data-contact-email href="mailto:hello@tualize.com">hello@tualize.com</a></div>
+        <form class="contact-form" id="contact-form" method="post">
+          <div class="form-heading"><span>Send an enquiry</span></div>
+          <label for="name">Full name</label><input id="name" name="name" autocomplete="name" required placeholder="Your name">
+          <label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="you@company.com">
+          <label for="company">Company</label><input id="company" name="company" autocomplete="organization" required placeholder="Company name">
+          <label for="message">Brief message</label><textarea id="message" name="message" rows="3" required placeholder="What would you like to explore?"></textarea>
+          <button class="button button-submit" type="submit" disabled>Open email draft</button>
+          <p class="form-disclaimer" id="form-status" aria-live="polite">Opens a prefilled email draft for you to review and send.</p>
+          <noscript><p class="noscript-contact">JavaScript is off. Email us directly at <a href="mailto:hello@tualize.com">hello@tualize.com</a>.</p></noscript>
+        </form>
+      </div>
+      <footer class="site-footer section-pad"><a class="wordmark footer-mark" href="#top" aria-label="Tualize home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>tualize</span></a><button type="button" class="analytics-settings" id="analytics-settings" hidden>Analytics preferences</button><a href="#top" class="back-top">Back to top</a><span class="copyright">© <span id="year">2026</span> Tualize</span></footer>
+    </section>
+  </main>
+  <section class="analytics-panel" id="analytics-panel" aria-labelledby="analytics-title" hidden>
+    <h2 id="analytics-title">Analytics preferences</h2>
+    <p>Optional Google Analytics measures visits and contact-button activity.</p>
+    <div class="analytics-actions">
+      <button type="button" id="analytics-decline">Decline</button>
+      <button type="button" id="analytics-allow">Allow analytics</button>
+    </div>
+  </section>
+</body>
+</html>
