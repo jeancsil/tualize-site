@@ -49,48 +49,50 @@
     <section class="demo-section" id="how" aria-labelledby="demo-title">
       <div class="section-pad demo-wrap">
         <div class="demo-heading">
-          <h2 id="demo-title">Start with the context for the task</h2>
-          <p class="demo-summary">Before your assistant answers, Tualize adds approved project context and points it to the relevant code.</p>
+          <h2 id="demo-title">Start with the runnable example</h2>
+          <p class="demo-summary">Both runs found the same answer. With Tualize context, Codex opened the right example on its first shell call.</p>
         </div>
         <div class="terminal-demo" data-terminal-demo>
           <div class="terminal-bar">
-            <span class="terminal-repo">go-chi/chi</span>
+            <a class="terminal-repo" href="https://github.com/go-chi/chi/tree/7a71d40988a63728d8a700c0667325ed29fd3933">go-chi/chi @ 7a71d40</a>
             <div class="terminal-modes" role="group" aria-label="Compare terminal sessions" hidden>
               <button type="button" aria-controls="terminal-with" aria-pressed="true" data-terminal-mode="with">With Tualize</button>
               <button type="button" aria-controls="terminal-without" aria-pressed="false" data-terminal-mode="without">Without Tualize</button>
             </div>
           </div>
           <div class="terminal-transcript">
-            <p class="terminal-prompt"><span aria-hidden="true">❯</span> Where is HTTP routing implemented in this repository?</p>
+            <p class="terminal-prompt"><span aria-hidden="true">❯</span> I need to support a custom HTTP method on an existing chi router. Point me to the exact runnable example, show how the method is registered and attached to a route, and give the command to run the example.</p>
             <div class="terminal-view" id="terminal-with">
               <div class="terminal-work">
-                <p class="terminal-label">Tualize · before the answer</p>
+                <p class="terminal-label">Tualize · context supplied before the answer</p>
                 <ol class="terminal-steps">
                   <li>Recognize the repository</li>
-                  <li>Add the project context you have access to</li>
-                  <li>Provide source references the assistant can follow</li>
+                  <li>Supply approved project context</li>
+                  <li>Point the assistant to the runnable custom-method example</li>
                 </ol>
               </div>
               <div class="terminal-answer">
-                <p class="terminal-label">Assistant</p>
-                <p>Start in <a href="https://github.com/go-chi/chi/blob/7a71d40988a63728d8a700c0667325ed29fd3933/mux.go#L63">mux.go</a>. <code>Mux.ServeHTTP</code> receives the request. <a href="https://github.com/go-chi/chi/blob/7a71d40988a63728d8a700c0667325ed29fd3933/mux.go#L455"><code>Mux.routeHTTP</code></a> selects the handler using the radix tree in <a href="https://github.com/go-chi/chi/blob/7a71d40988a63728d8a700c0667325ed29fd3933/tree.go#L383">tree.go</a>.</p>
+                <p class="terminal-label">Assistant · 1 shell call</p>
+                <p>Opened <a href="https://github.com/go-chi/chi/blob/7a71d40988a63728d8a700c0667325ed29fd3933/_examples/custom-method/main.go#L1">_examples/custom-method/main.go</a> on the first call.</p>
+                <p>Register the method with <a href="https://github.com/go-chi/chi/blob/7a71d40988a63728d8a700c0667325ed29fd3933/_examples/custom-method/main.go#L10"><code>chi.RegisterMethod("LINK")</code></a>, then attach a handler with <a href="https://github.com/go-chi/chi/blob/7a71d40988a63728d8a700c0667325ed29fd3933/_examples/custom-method/main.go#L23"><code>r.MethodFunc("LINK", "/link", handler)</code></a>. From the repository root, run <code>go run ./_examples/custom-method</code>.</p>
               </div>
             </div>
             <div class="terminal-view" id="terminal-without" hidden>
               <div class="terminal-work">
-                <p class="terminal-label">Assistant · exploring the checkout</p>
+                <p class="terminal-label">Assistant · 2 shell calls</p>
                 <ol class="terminal-steps">
-                  <li>Search for HTTP entry points</li>
-                  <li>Read the router and trace handler selection</li>
+                  <li>Search the checkout for custom method registration</li>
+                  <li>Open the runnable example and supporting router code</li>
                 </ol>
               </div>
               <div class="terminal-answer">
                 <p class="terminal-label">Assistant</p>
-                <p>HTTP routing is mainly in <code>mux.go</code> and <code>tree.go</code>. <code>Mux.ServeHTTP</code> receives requests, and <code>Mux.routeHTTP</code> selects a handler.</p>
+                <p>Open <code>_examples/custom-method/main.go</code>. Register the method with <code>chi.RegisterMethod</code> and attach it with <code>r.MethodFunc</code>. Run <code>go run ./_examples/custom-method</code> from the repository root.</p>
               </div>
             </div>
           </div>
         </div>
+        <p class="terminal-method">One paired run on the linked commit, using GPT-6 Luna at low effort. The Tualize run used the captured startup context.</p>
       </div>
     </section>
 

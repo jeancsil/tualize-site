@@ -1041,6 +1041,8 @@ h1 em,h2 em {
 .terminal-repo {
   font:500 .9rem var(--mono);
   color:#d5e0ec;
+  text-decoration:underline;
+  text-underline-offset:.2em;
 }
 
 .terminal-modes {
@@ -1076,6 +1078,7 @@ h1 em,h2 em {
 .terminal-transcript {
   padding:clamp(1rem,3vw,2rem);
   font:400 .94rem/1.65 var(--mono);
+  overflow-wrap:anywhere;
 }
 
 .terminal-prompt {
@@ -1134,4 +1137,11 @@ h1 em,h2 em {
   color:#a4e7de;
   text-decoration:underline;
   text-underline-offset:.2em;
+}
+
+.terminal-method {
+  margin:.85rem 0 0;
+  color:#4f5c69;
+  font-size:.875rem;
+  line-height:1.55;
 }
